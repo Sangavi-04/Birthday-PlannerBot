@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - BirthdayPlannerBot</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="login-first-page">
+    <div class="container login-first-container">
+      <div class="login-first-left">
+        <div class="login-first-brand">
+          <span class="logo">BP</span>
+          <span class="brand-name">BirthdayPlannerBot</span>
+        </div>
+        <h1>Join Our Community</h1>
+        <p>Create an account to start planning unforgettable birthdays with our AI-powered tools.</p>
+        <div class="features">
+          <div class="feature">
+            <span class="check">✓</span>
+            <span>Personalized party recommendations</span>
+          </div>
+          <div class="feature">
+            <span class="check">✓</span>
+            <span>Venue and vendor suggestions</span>
+          </div>
+          <div class="feature">
+            <span class="check">✓</span>
+            <span>Budget planning tools</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="auth-card">
+        <div class="auth-header">
+          <h1>Create Account</h1>
+          <p>Join BirthdayPlannerBot today</p>
+        </div>
+        
+        <form class="auth-form" id="register-form">
+          <div class="form-group">
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Create a password" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="confirm-password">Confirm Password</label>
+            <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm your password" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="terms" name="terms" required>
+              <span>I agree to the <a href="#">Terms & Conditions</a></span>
+            </label>
+          </div>
+          
+          <button type="submit" class="btn primary btn-block">Create Account</button>
+          
+          <div class="auth-divider">
+            <span>or</span>
+          </div>
+          
+          <div class="auth-footer">
+            <p>Already have an account? <a href="login.html">Login Here</a></p>
+          </div>
+          
+          <div class="form-message" id="register-message"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/register.js"></script>
+  <script src="init-test-data.js"></script>
+</body>
+</html>

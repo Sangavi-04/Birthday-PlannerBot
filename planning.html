@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Planning Categories – BirthdayPlannerBot</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="index.html"><span class="logo">BP</span><span>BirthdayPlannerBot</span></a>
+      <nav class="navlinks">
+        <a href="planning.html" class="active">Planning</a>
+        <a href="services.html">Services</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="testimonials.html">Reviews</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="cta">
+        <a class="btn primary" href="pricing.html">Get Started</a>
+        <button class="btn secondary menu-btn">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="planning-hero">
+      <div class="container">
+        <h1>Planning Categories</h1>
+        <p class="lead">Age‑based and gender‑specific ideas with themes, decorations, gifts, entertainment, and cakes.</p>
+        
+        <!-- AI Chatbot Assistant Card -->
+        <div class="card pad" style="margin-top: 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center;">
+          <h3 style="color: white; margin-top: 0;">🤖 Need Personalized Help?</h3>
+          <p style="margin: 15px 0;">Chat with our AI assistant for customized party planning suggestions based on your preferences!</p>
+          <button class="btn" id="open-planning-chatbot" style="background: white; color: #667eea; font-weight: 600; border: none; cursor: pointer; padding: 12px 30px; border-radius: 25px; font-size: 16px;">
+            💬 Chat with AI Planner
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Kids Birthday Planning (Ages 1–12)</h2>
+        <div class="category-grid">
+          <div class="category-card boys-card">
+            <div class="category-image">
+              <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&auto=format&fit=crop&q=80" alt="Boys party with confetti" />
+              <div class="category-overlay"></div>
+            </div>
+            <div class="category-content">
+              <h3 class="category-heading">🎮 Boys</h3>
+              <div class="category-details">
+                <div class="detail-item">
+                  <span class="detail-icon">🎭</span>
+                  <div>
+                    <strong>Theme Ideas:</strong> Gaming, Adventure, Music, Sports
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">💡</span>
+                  <div>
+                    <strong>Decoration:</strong> LED lights, posters, gaming setup
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">🎁</span>
+                  <div>
+                    <strong>Gifts:</strong> Gadgets, headphones, gift cards, sports equipment
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">🎵</span>
+                  <div>
+                    <strong>Entertainment:</strong> DJ, gaming tournaments, outdoor activities
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">🎂</span>
+                  <div>
+                    <strong>Cakes:</strong> Modern designs, gaming consoles, sports themes
+                  </div>
+                </div>
+              </div>
+              <button class="category-chat-btn" data-category="kids-boys" style="margin-top: 15px; width: 100%; padding: 10px; background: #667eea; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                🤖 Get AI Help for Boys Party
+              </button>
+            </div>
+          </div>
+
+          <div class="category-card girls-card">
+            <div class="category-image">
+              <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&auto=format&fit=crop&q=80" alt="Girls party with colorful confetti" />
+              <div class="category-overlay"></div>
+            </div>
+            <div class="category-content">
+              <h3 class="category-heading">👸 Girls</h3>
+              <div class="category-details">
+                <div class="detail-item">
+                  <span class="detail-icon">✨</span>
+                  <div>
+                    <strong>Theme Ideas:</strong> Glamour, Boho, Vintage, Hollywood
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">💡</span>
+                  <div>
+                    <strong>Decoration:</strong> String lights, photo booths, floral arrangements
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">🎁</span>
+                  <div>
+                    <strong>Gifts:</strong> Makeup kits, fashion accessories, journals, tech gadgets
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">🎵</span>
+                  <div>
+                    <strong>Entertainment:</strong> DJ, karaoke, dance party, spa activities
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">🎂</span>
+                  <div>
+                    <strong>Cakes:</strong> Elegant designs, makeup themes, floral cakes
+                  </div>
+                </div>
+              </div>
+              <button class="category-chat-btn" data-category="kids-girls" style="margin-top: 15px; width: 100%; padding: 10px; background: #ec4899; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                🤖 Get AI Help for Girls Party
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="section-title">Teenagers Birthday Planning (Ages 13–19)</h2>
+        <div class="category-grid">
+          <div class="category-card boys-card">
+            <div class="category-image">
+              <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=600&auto=format&fit=crop&q=80" alt="Teen boys party" />
+              <div class="category-overlay"></div>
+            </div>
+            <div class="category-content">
+              <h3 class="category-heading">🎸 Boys</h3>
+              <div class="category-details">
+                <div class="detail-item">
+                  <span class="detail-icon">🎮</span>
+                  <div>
+                    <strong>Theme Ideas:</strong> Gaming, E-sports, Music Festival, Adventure
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">💡</span>
+                  <div>
+                    <strong>Decoration:</strong> Neon lights, gaming posters, urban setup
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">🎁</span>
+                  <div>
+                    <strong>Gifts:</strong> Gaming gear, tech gadgets, sneakers, gift cards
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">🎵</span>
+                  <div>
+                    <strong>Entertainment:</strong> DJ, gaming tournaments, sports activities
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">🎂</span>
+                  <div>
+                    <strong>Cakes:</strong> Gaming themes, sports designs, modern aesthetics
+                  </div>
+                </div>
+              </div>
+              <button class="category-chat-btn" data-category="teens-boys" style="margin-top: 15px; width: 100%; padding: 10px; background: #667eea; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                🤖 Get AI Help for Teen Boys Party
+              </button>
+            </div>
+          </div>
+
+          <div class="category-card girls-card">
+            <div class="category-image">
+              <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=600&auto=format&fit=crop&q=80" alt="Teen girls party" />
+              <div class="category-overlay"></div>
+            </div>
+            <div class="category-content">
+              <h3 class="category-heading">💄 Girls</h3>
+              <div class="category-details">
+                <div class="detail-item">
+                  <span class="detail-icon">✨</span>
+                  <div>
+                    <strong>Theme Ideas:</strong> Glam Party, Boho Chic, K-pop, Hollywood
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">💡</span>
+                  <div>
+                    <strong>Decoration:</strong> Fairy lights, photo walls, aesthetic backdrops
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">🎁</span>
+                  <div>
+                    <strong>Gifts:</strong> Beauty kits, fashion items, jewelry, tech accessories
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">🎵</span>
+                  <div>
+                    <strong>Entertainment:</strong> DJ, karaoke, dance party, spa sessions
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">🎂</span>
+                  <div>
+                    <strong>Cakes:</strong> Elegant tiers, floral designs, trendy aesthetics
+                  </div>
+                </div>
+              </div>
+              <button class="category-chat-btn" data-category="teens-girls" style="margin-top: 15px; width: 100%; padding: 10px; background: #ec4899; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                🤖 Get AI Help for Teen Girls Party
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="section-title">Adults Birthday Planning (Ages 20–59)</h2>
+        <div class="category-grid">
+          <div class="category-card boys-card">
+            <div class="category-image">
+              <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=600&auto=format&fit=crop&q=80" alt="Men party celebration" />
+              <div class="category-overlay"></div>
+            </div>
+            <div class="category-content">
+              <h3 class="category-heading">🎩 Men</h3>
+              <div class="category-details">
+                <div class="detail-item">
+                  <span class="detail-icon">🥃</span>
+                  <div>
+                    <strong>Theme Ideas:</strong> Black & Gold, Whiskey Tasting, Casino Night, Sports Bar
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">🕯️</span>
+                  <div>
+                    <strong>Decoration:</strong> Sophisticated setup, mood lighting, minimalist decor
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">🎁</span>
+                  <div>
+                    <strong>Gifts:</strong> Watches, cologne, tech gadgets, personalized items
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">🎵</span>
+                  <div>
+                    <strong>Entertainment:</strong> Live band, DJ, stand-up comedy, poker night
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">🎂</span>
+                  <div>
+                    <strong>Cakes:</strong> Classic designs, liquor-infused, minimalist themes
+                  </div>
+                </div>
+              </div>
+              <button class="category-chat-btn" data-category="adults-men" style="margin-top: 15px; width: 100%; padding: 10px; background: #667eea; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                🤖 Get AI Help for Men's Party
+              </button>
+            </div>
+          </div>
+
+          <div class="category-card girls-card">
+            <div class="category-image">
+              <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&auto=format&fit=crop&q=80" alt="Women party celebration" />
+              <div class="category-overlay"></div>
+            </div>
+            <div class="category-content">
+              <h3 class="category-heading">🌸 Women</h3>
+              <div class="category-details">
+                <div class="detail-item">
+                  <span class="detail-icon">🍷</span>
+                  <div>
+                    <strong>Theme Ideas:</strong> Garden Party, Wine Tasting, Elegant Dinner, Brunch
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">🕯️</span>
+                  <div>
+                    <strong>Decoration:</strong> Floral centerpieces, candles, elegant drapes
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">🎁</span>
+                  <div>
+                    <strong>Gifts:</strong> Jewelry, spa vouchers, designer bags, personalized gifts
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">🎵</span>
+                  <div>
+                    <strong>Entertainment:</strong> Live music, DJ, photo booth, wine tasting
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">🎂</span>
+                  <div>
+                    <strong>Cakes:</strong> Floral designs, elegant tiers, custom flavors
+                  </div>
+                </div>
+              </div>
+              <button class="category-chat-btn" data-category="adults-women" style="margin-top: 15px; width: 100%; padding: 10px; background: #ec4899; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                🤖 Get AI Help for Women's Party
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="section-title">💑 Married Couples Birthday Planning</h2>
+        <div class="card pad compact-card">
+          <div style="text-align:center;margin-bottom:15px;">
+            <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600&auto=format&fit=crop" alt="Couple celebration" style="border-radius:10px;max-width:400px;width:100%;height:auto;"/>
+          </div>
+          <ul>
+            <li>💕 <strong>Theme Ideas:</strong> Romantic Dinner, Couple's Retreat, Surprise Party</li>
+            <li>🌹 <strong>Decoration:</strong> Roses, candles, romantic lighting</li>
+            <li>🎁 <strong>Gifts:</strong> Couple experiences, personalized photo frames, jewelry</li>
+            <li>🎵 <strong>Entertainment:</strong> Romantic music, couple games</li>
+            <li>🎂 <strong>Cakes:</strong> Heart‑shaped, couple‑themed, customized messages</li>
+          </ul>
+          <button class="category-chat-btn" data-category="couples" style="margin-top: 15px; width: 100%; padding: 10px; background: #ec4899; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
+            🤖 Get AI Help for Couples Party
+          </button>
+        </div>
+
+        <h2 class="section-title">👴👵 Grandparents Birthday Planning (Ages 60+)</h2>
+        <div class="card pad compact-card">
+          <div style="text-align:center;margin-bottom:15px;">
+            <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=600&auto=format&fit=crop" alt="Grandparents celebration" style="border-radius:10px;max-width:400px;width:100%;height:auto;"/>
+          </div>
+          <ul>
+            <li>👨‍👩‍👧‍👦 <strong>Theme Ideas:</strong> Family Gathering, Classic Elegance, Memory Lane</li>
+            <li>📸 <strong>Decoration:</strong> Family photos, vintage elements, comfortable seating</li>
+            <li>🎁 <strong>Gifts:</strong> Photo albums, comfortable clothing, health gadgets</li>
+            <li>🎵 <strong>Entertainment:</strong> Family performances, nostalgic music</li>
+            <li>🎂 <strong>Cakes:</strong> Traditional flavors, simple elegant designs, sugar‑free options</li>
+          </ul>
+          <button class="category-chat-btn" data-category="grandparents" style="margin-top: 15px; width: 100%; padding: 10px; background: #8b5cf6; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
+            🤖 Get AI Help for Grandparents Party
+          </button>
+        </div>
+
+        <div class="section">
+          <a class="btn primary" href="services.html">See Services</a>
+          <a class="btn secondary" href="pricing.html">View Pricing</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container cols">
+      <div><strong>BirthdayPlannerBot</strong><p>Plan it perfectly.</p></div>
+      <div><strong>Explore</strong><div><a href="services.html">Services</a></div><div><a href="pricing.html">Pricing</a></div></div>
+      <div><strong>Support</strong><div><a href="faq.html">FAQ</a></div><div><a href="contact.html">Contact</a></div></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/api-config.js"></script>
+  <script src="assets/js/chatbot.js"></script>
+  
+  <script>
+    // Open chatbot when clicking the main "Chat with AI Planner" button
+    document.getElementById('open-planning-chatbot')?.addEventListener('click', function() {
+      const chatbotToggle = document.getElementById('chatbot-toggle');
+      const chatbotContainer = document.getElementById('chatbot-container');
+      if (chatbotToggle && chatbotContainer) {
+        chatbotContainer.classList.add('open');
+        const input = document.getElementById('chatbot-input');
+        if (input) input.focus();
+      }
+    });
+    
+    // Open chatbot with pre-filled message when clicking category buttons
+    document.querySelectorAll('.category-chat-btn').forEach(button => {
+      button.addEventListener('click', function() {
+        const category = this.getAttribute('data-category');
+        const chatbotToggle = document.getElementById('chatbot-toggle');
+        const chatbotContainer = document.getElementById('chatbot-container');
+        const chatbotInput = document.getElementById('chatbot-input');
+        
+        if (chatbotToggle && chatbotContainer && chatbotInput) {
+          // Open chatbot
+          chatbotContainer.classList.add('open');
+          
+          // Pre-fill with category-specific message
+          const messages = {
+            'kids-boys': 'I want to plan a boys birthday party for kids. Can you help?',
+            'kids-girls': 'I want to plan a girls birthday party for kids. Can you help?',
+            'teens-boys': 'I want to plan a boys birthday party for teenagers. Can you help?',
+            'teens-girls': 'I want to plan a girls birthday party for teenagers. Can you help?',
+            'adults-men': 'I want to plan a birthday party for an adult man. Can you help?',
+            'adults-women': 'I want to plan a birthday party for an adult woman. Can you help?',
+            'couples': 'I want to plan a couples birthday celebration. Can you help?',
+            'grandparents': 'I want to plan a birthday party for grandparents. Can you help?'
+          };
+          
+          chatbotInput.value = messages[category] || 'I need help planning a birthday party';
+          chatbotInput.focus();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

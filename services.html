@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Services – BirthdayPlannerBot</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="index.html"><span class="logo">BP</span><span>BirthdayPlannerBot</span></a>
+      <nav class="navlinks">
+        <a href="planning.html">Planning</a>
+        <a href="services.html" class="active">Services</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="testimonials.html">Reviews</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="cta">
+        <a class="btn primary" href="pricing.html">Get Started</a>
+        <button class="btn secondary menu-btn">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1>Our Services</h1>
+        <p class="lead">From complete event planning to cake and entertainment bookings.</p>
+        <div style="text-align:center;margin:20px 0;">
+          <a href="#event-preview" class="btn secondary">Preview Your Event</a>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:30px 0;">
+          <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=400&auto=format&fit=crop" alt="Decorations" style="border-radius:10px;height:200px;object-fit:cover;width:100%;"/>
+          <img src="https://images.unsplash.com/photo-1558636508-e0db3814bd1d?w=400&auto=format&fit=crop" alt="Birthday cake" style="border-radius:10px;height:200px;object-fit:cover;width:100%;"/>
+          <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400&auto=format&fit=crop" alt="Party entertainment" style="border-radius:10px;height:200px;object-fit:cover;width:100%;"/>
+        </div>
+
+        <div class="grid cols-3">
+          <div class="card pad">
+            <h3>Event Planning</h3>
+            <ul>
+              <li>Complete party coordination</li>
+              <li>Venue suggestions</li>
+              <li>Timeline management</li>
+              <li>Guest list organization</li>
+            </ul>
+          </div>
+          <div class="card pad">
+            <h3>Decoration Services</h3>
+            <ul>
+              <li>Theme-based decoration packages</li>
+              <li>Balloon arrangements</li>
+              <li>Backdrop setup</li>
+              <li>Lighting arrangements</li>
+            </ul>
+          </div>
+          <div class="card pad">
+            <h3>Gift Recommendations</h3>
+            <ul>
+              <li>Age-appropriate gift ideas</li>
+              <li>Gender-specific suggestions</li>
+              <li>Budget-friendly options</li>
+              <li>Personalized gift services</li>
+            </ul>
+          </div>
+          <div class="card pad">
+            <h3>DJ & Entertainment</h3>
+            <ul>
+              <li>Professional DJ booking</li>
+              <li>Live music arrangements</li>
+              <li>Entertainment acts</li>
+              <li>Sound system rental</li>
+            </ul>
+          </div>
+          <div class="card pad">
+            <h3>Cakes & Catering</h3>
+            <ul>
+              <li>Custom cake designs</li>
+              <li>Flavor recommendations</li>
+              <li>Catering menu suggestions</li>
+              <li>Dietary considerations</li>
+            </ul>
+          </div>
+          <div class="card pad">
+            <h3>Checklist & Timeline</h3>
+            <ul>
+              <li>Downloadable checklists</li>
+              <li>Week-by-week planning guide</li>
+              <li>Day-of coordination timeline</li>
+              <li>Budget tracking tools</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="section">
+          <a class="btn primary" href="how-it-works.html">How It Works</a>
+          <a class="btn secondary" href="pricing.html">Pricing</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Client Preview Section -->
+    <section class="section" style="background:#f9f9f9">
+      <div class="container">
+        <h2>Event Preview</h2>
+        <p class="lead">See what your perfect birthday celebration could look like</p>
+        
+        <div class="card pad">
+          <div class="preview-controls">
+            <div style="display:flex;gap:15px;margin-bottom:20px;flex-wrap:wrap;">
+              <select id="preview-age" class="form-control">
+                <option value="kids">Kids (1-12)</option>
+                <option value="teens">Teens (13-19)</option>
+                <option value="adults" selected>Adults (20-59)</option>
+                <option value="seniors">Seniors (60+)</option>
+              </select>
+              
+              <select id="preview-gender" class="form-control">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="couple">Couple</option>
+              </select>
+              
+              <select id="preview-theme" class="form-control">
+                <option value="elegant">Elegant</option>
+                <option value="fun">Fun & Playful</option>
+                <option value="classic">Classic</option>
+                <option value="modern">Modern</option>
+              </select>
+              
+              <button class="btn primary" id="generate-preview">Generate Preview</button>
+            </div>
+          </div>
+          
+          <div id="event-preview" class="event-preview-container">
+            <div style="text-align:center;padding:30px;">
+              <h3>Your Event Preview</h3>
+              <p>Select options above and click "Generate Preview" to see a sample event setup</p>
+              
+              <div style="display:flex;justify-content:center;gap:30px;margin:30px 0;flex-wrap:wrap;">
+                <div style="text-align:center;">
+                  <div style="width:200px;height:150px;background:#e0e0e0;border-radius:10px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;">
+                    <span style="font-size:48px;">🎈</span>
+                  </div>
+                  <strong>Decorations</strong>
+                </div>
+                <div style="text-align:center;">
+                  <div style="width:200px;height:150px;background:#e0e0e0;border-radius:10px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;">
+                    <span style="font-size:48px;">🎂</span>
+                  </div>
+                  <strong>Cake & Catering</strong>
+                </div>
+                <div style="text-align:center;">
+                  <div style="width:200px;height:150px;background:#e0e0e0;border-radius:10px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;">
+                    <span style="font-size:48px;">🎵</span>
+                  </div>
+                  <strong>Entertainment</strong>
+                </div>
+              </div>
+              
+              <div class="preview-details" style="text-align:left;max-width:600px;margin:0 auto;">
+                <h4>Sample Event Details:</h4>
+                <ul>
+                  <li><strong>Theme:</strong> <span id="preview-theme-desc">Elegant Adult Party</span></li>
+                  <li><strong>Decorations:</strong> <span id="preview-decor">Sophisticated setup with mood lighting and floral arrangements</span></li>
+                  <li><strong>Cake:</strong> <span id="preview-cake">Classic tiered cake with personalized message</span></li>
+                  <li><strong>Entertainment:</strong> <span id="preview-entertainment">Live music and photo booth</span></li>
+                  <li><strong>Estimated Budget:</strong> <span id="preview-budget">$500-$1000</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container cols">
+      <div><strong>BirthdayPlannerBot</strong><p>We handle the details.</p></div>
+      <div><strong>Explore</strong><div><a href="planning.html">Planning</a></div><div><a href="pricing.html">Pricing</a></div></div>
+      <div><strong>Support</strong><div><a href="faq.html">FAQ</a></div><div><a href="contact.html">Contact</a></div></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/api-config.js"></script>
+  <script src="assets/js/chatbot.js"></script>
+  
+  <script>
+    // Event Preview Functionality
+    document.getElementById('generate-preview').addEventListener('click', function() {
+      const age = document.getElementById('preview-age').value;
+      const gender = document.getElementById('preview-gender').value;
+      const theme = document.getElementById('preview-theme').value;
+      
+      // Update preview based on selections
+      updateEventPreview(age, gender, theme);
+    });
+    
+    function updateEventPreview(age, gender, theme) {
+      const previewContainer = document.getElementById('event-preview');
+      
+      // Theme descriptions
+      const themes = {
+        elegant: 'Elegant Party',
+        fun: 'Fun & Playful Celebration',
+        classic: 'Classic Birthday Party',
+        modern: 'Modern Party Experience'
+      };
+      
+      // Age descriptions
+      const ages = {
+        kids: 'Kids Party',
+        teens: 'Teen Party',
+        adults: 'Adult Party',
+        seniors: 'Senior Celebration'
+      };
+      
+      // Gender descriptions
+      const genders = {
+        male: 'Male',
+        female: 'Female',
+        couple: 'Couple'
+      };
+      
+      // Update preview details based on selections
+      document.getElementById('preview-theme-desc').textContent = 
+        `${themes[theme]} for ${ages[age]} ${genders[gender]}`;
+      
+      // Update decorations
+      if (theme === 'elegant') {
+        document.getElementById('preview-decor').textContent = 
+          age === 'adults' ? 
+          'Sophisticated setup with mood lighting, floral arrangements, and elegant centerpieces' : 
+          'Elegant decorations with balloons, streamers, and themed backdrops';
+      } else if (theme === 'fun') {
+        document.getElementById('preview-decor').textContent = 
+          'Colorful decorations with balloons, confetti, and themed props';
+      } else if (theme === 'classic') {
+        document.getElementById('preview-decor').textContent = 
+          'Traditional birthday decorations with balloons, banners, and classic setup';
+      } else {
+        document.getElementById('preview-decor').textContent = 
+          'Modern decorations with LED lights, geometric designs, and contemporary elements';
+      }
+      
+      // Update cake
+      if (age === 'kids') {
+        document.getElementById('preview-cake').textContent = 
+          'Themed birthday cake with favorite characters or colors';
+      } else if (age === 'teens') {
+        document.getElementById('preview-cake').textContent = 
+          'Trendy cake design with modern aesthetics';
+      } else if (age === 'adults') {
+        document.getElementById('preview-cake').textContent = 
+          theme === 'elegant' ? 
+          'Elegant tiered cake with fresh flowers and personalized message' : 
+          'Classic cake with premium flavors and custom design';
+      } else {
+        document.getElementById('preview-cake').textContent = 
+          'Traditional cake with favorite flavors and simple design';
+      }
+      
+      // Update entertainment
+      if (age === 'kids') {
+        document.getElementById('preview-entertainment').textContent = 
+          'Magician, face painting, and balloon animals';
+      } else if (age === 'teens') {
+        document.getElementById('preview-entertainment').textContent = 
+          theme === 'fun' ? 
+          'DJ, karaoke, and dance party' : 
+          'Photo booth and gaming station';
+      } else if (age === 'adults') {
+        document.getElementById('preview-entertainment').textContent = 
+          theme === 'elegant' ? 
+          'Live music and photo booth' : 
+          'DJ and entertainment options';
+      } else {
+        document.getElementById('preview-entertainment').textContent = 
+          'Live music and family-friendly activities';
+      }
+      
+      // Update budget
+      if (age === 'kids') {
+        document.getElementById('preview-budget').textContent = '$200-$500';
+      } else if (age === 'teens') {
+        document.getElementById('preview-budget').textContent = '$300-$700';
+      } else if (age === 'adults') {
+        document.getElementById('preview-budget').textContent = 
+          theme === 'elegant' ? '$800-$1500' : '$500-$1000';
+      } else {
+        document.getElementById('preview-budget').textContent = '$300-$600';
+      }
+      
+      // Add visual feedback
+      previewContainer.style.animation = 'none';
+      setTimeout(() => {
+        previewContainer.style.animation = 'fadeIn 0.5s';
+      }, 10);
+    }
+    
+    // Add CSS for animation
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      
+      .form-control {
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 16px;
+      }
+      
+      .event-preview-container {
+        transition: all 0.3s ease;
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>

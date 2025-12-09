@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Welcome – BirthdayPlannerBot</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="welcome-page">
+    <div class="welcome-container">
+      <!-- Left Side - Branding -->
+      <div class="welcome-left">
+        <div class="welcome-brand">
+          <div class="welcome-logo">BP</div>
+          <h1>BirthdayPlannerBot</h1>
+        </div>
+        <h2 class="welcome-title">Plan the Perfect Birthday Party! 🎉</h2>
+        <p class="welcome-description">
+          From kids to grandparents, we help you organize the perfect celebration with personalized plans, checklists, and expert recommendations.
+        </p>
+        <div class="welcome-features">
+          <div class="welcome-feature">
+            <span class="feature-icon">🎨</span>
+            <span>Custom Themes</span>
+          </div>
+          <div class="welcome-feature">
+            <span class="feature-icon">📋</span>
+            <span>Planning Checklists</span>
+          </div>
+          <div class="welcome-feature">
+            <span class="feature-icon">🤖</span>
+            <span>AI Assistant</span>
+          </div>
+          <div class="welcome-feature">
+            <span class="feature-icon">💰</span>
+            <span>Budget Planning</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side - Welcome Card -->
+      <div class="welcome-right">
+        <div class="welcome-card">
+          <div class="welcome-card-header">
+            <h3>Welcome to BirthdayPlannerBot! 👋</h3>
+            <p>Start planning amazing birthday parties today</p>
+          </div>
+
+          <div class="welcome-actions">
+            <a href="login.html" class="welcome-btn primary">
+              <span class="btn-icon">🔐</span>
+              <div class="btn-content">
+                <strong>Login to Your Account</strong>
+                <small>Access your existing party plans</small>
+              </div>
+              <span class="btn-arrow">→</span>
+            </a>
+            
+            <a href="register.html" class="welcome-btn secondary">
+              <span class="btn-icon">📝</span>
+              <div class="btn-content">
+                <strong>Create New Account</strong>
+                <small>Join us to start planning</small>
+              </div>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+
+          <div class="welcome-divider">
+            <span>or</span>
+          </div>
+
+          <div class="welcome-guest">
+            <a href="home.html" class="welcome-guest-link">Continue as Guest</a>
+            <small>Explore features without an account</small>
+          </div>
+          
+          <div style="margin-top: 20px; text-align: center;">
+            <a href="login-test.html" style="color: #666; font-size: 14px; margin-top: 10px; display: inline-block;">Quick Login Test</a>
+            <br>
+            <a href="register-test.html" style="color: #666; font-size: 14px; margin-top: 10px; display: inline-block;">Quick Register Test</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Initialize test data for BirthdayPlannerBot
+    (function() {
+      // Initialize users storage with test accounts
+      function initTestUsers() {
+        // Check if users already exist
+        if (!localStorage.getItem('birthdaybot_users')) {
+          // Create default users
+          const defaultUsers = {
+            'admin@birthdaybot.com': {
+              firstName: 'Admin',
+              lastName: 'User',
+              email: 'admin@birthdaybot.com',
+              phone: '1234567890',
+              password: 'admin123',
+              userType: 'admin',
+              createdAt: new Date().toISOString()
+            },
+            'user@birthdaybot.com': {
+              firstName: 'Test',
+              lastName: 'User',
+              email: 'user@birthdaybot.com',
+              phone: '0987654321',
+              password: 'user123',
+              userType: 'user',
+              createdAt: new Date().toISOString()
+            }
+          };
+          
+          localStorage.setItem('birthdaybot_users', JSON.stringify(defaultUsers));
+          console.log('Test users initialized successfully!');
+        } else {
+          console.log('Users already exist in localStorage');
+        }
+      }
+
+      // Run initialization
+      if (typeof localStorage !== 'undefined') {
+        initTestUsers();
+      } else {
+        console.warn('localStorage is not available in this environment');
+      }
+    })();
+    
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

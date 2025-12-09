@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Payment – BirthdayPlannerBot</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="index.html"><span class="logo">BP</span><span>BirthdayPlannerBot</span></a>
+      <nav class="navlinks">
+        <a href="planning.html">Planning</a>
+        <a href="services.html">Services</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="testimonials.html">Reviews</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="cta">
+        <button class="btn secondary menu-btn">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1>Secure Payment</h1>
+        <div class="grid cols-2">
+          <div class="card pad">
+            <h3>Booking Summary</h3>
+            <ul>
+              <li>Service: Premium Plan</li>
+              <li>Price: ₹999</li>
+              <li>Taxes & Fees: ₹0 (demo)</li>
+              <li><strong>Total: ₹999</strong></li>
+            </ul>
+          </div>
+          <div class="card pad">
+            <h3>Payment Options</h3>
+            
+            <!-- UPI Payment Section -->
+            <div class="upi-payment-section" style="margin: 20px 0; padding: 20px; border: 2px solid #4CAF50; border-radius: 10px; background: #f9fff9;">
+              <h4 style="margin-top: 0; color: #4CAF50; text-align: center;">
+                <i style="font-size: 24px;">📱</i> UPI Payment
+              </h4>
+              
+              <div style="text-align: center; margin: 20px 0;">
+                <!-- QR Scanner Image - Generated QR Code for UPI Payment -->
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=upi://pay?pa=yourupiid@sbi&pn=BirthdayPlannerBot&am=999&cu=INR" alt="Scan to Pay" id="upi-qr-code" style="max-width: 280px; width: 100%; height: auto; border: 3px solid #4CAF50; border-radius: 10px; box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3); padding: 10px; background: white;">
+                
+                <div style="margin-top: 15px; padding: 10px; background: white; border-radius: 8px;">
+                  <p style="margin: 5px 0; font-size: 14px;"><strong>UPI ID:</strong> yourupiid@sbi</p>
+                  <p style="margin: 5px 0; font-size: 14px;"><strong>Bank:</strong> State Bank of India</p>
+                  <p style="margin: 5px 0; font-size: 18px; color: #4CAF50;"><strong>Amount: ₹999</strong></p>
+                </div>
+              </div>
+              
+              <div style="background: #e8f5e9; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                <h5 style="margin-top: 0; color: #2e7d32; text-align: center;">How to Pay:</h5>
+                <ol style="text-align: left; padding-left: 20px; margin: 10px 0;">
+                  <li>Open any UPI app (GPay, PhonePe, Paytm, etc.)</li>
+                  <li>Tap on "Scan QR" option</li>
+                  <li>Scan the QR code above</li>
+                  <li>Verify amount (₹999) and complete payment</li>
+                </ol>
+              </div>
+            </div>
+            
+            <h4 style="margin-top: 30px;">Other Payment Methods</h4>
+            <ul>
+              <li>Credit/Debit Cards</li>
+              <li>Net Banking</li>
+              <li>Wallets (Paytm, PhonePe)</li>
+            </ul>
+            
+            <div id="payment-status" class="notice">Other payment gateway integration coming soon.</div>
+            <button id="pay-now" class="btn primary" style="margin-top: 15px;">Proceed to Payment</button>
+            <p><small>Invoice will be generated. Confirmation via email/SMS. Refund policy applies.</small></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container cols">
+      <div><strong>BirthdayPlannerBot</strong><p>Secure and simple payments.</p></div>
+      <div><strong>Explore</strong><div><a href="pricing.html">Pricing</a></div><div><a href="services.html">Services</a></div></div>
+      <div><strong>Support</strong><div><a href="faq.html">FAQ</a></div><div><a href="contact.html">Contact</a></div></div>
+    </div>
+  </footer>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/api-config.js"></script>
+  <script src="assets/js/chatbot.js"></script>
+  <script>
+    // Function to update the UPI QR code image path if needed
+    function updateUPIQRCode(imagePath) {
+      const qrImage = document.getElementById('upi-qr-code');
+      if (qrImage) {
+        qrImage.src = imagePath;
+      }
+    }
+    
+    // Example: updateUPIQRCode('path/to/your/qr-image.png');
+  </script>
+</body>
+</html>

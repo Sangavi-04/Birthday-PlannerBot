@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - BirthdayPlannerBot</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="login-first-page">
+    <div class="container login-first-container">
+      <div class="login-first-left">
+        <div class="login-first-brand">
+          <span class="logo">BP</span>
+          <span class="brand-name">BirthdayPlannerBot</span>
+        </div>
+        <h1>Plan Unforgettable Birthdays</h1>
+        <p>Create amazing birthday experiences with our AI-powered planning tools. Join thousands of happy users who make every birthday special.</p>
+        <div class="features">
+          <div class="feature">
+            <span class="check">✓</span>
+            <span>Personalized party recommendations</span>
+          </div>
+          <div class="feature">
+            <span class="check">✓</span>
+            <span>Venue and vendor suggestions</span>
+          </div>
+          <div class="feature">
+            <span class="check">✓</span>
+            <span>Budget planning tools</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="auth-card">
+        <div class="auth-header">
+          <h1>Welcome Back</h1>
+          <p>Login to your BirthdayPlannerBot account</p>
+        </div>
+        
+        <form class="auth-form" id="login-form">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            <a href="#" class="forgot-password">Forgot Password?</a>
+          </div>
+          
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="remember" name="remember">
+              <span>Remember me</span>
+            </label>
+          </div>
+          
+          <button type="submit" class="btn primary btn-block">Login to Account</button>
+          
+          <div class="auth-divider">
+            <span>or</span>
+          </div>
+          
+          <div class="auth-footer">
+            <p>Don't have an account? <a href="register.html">Sign Up Now</a></p>
+          </div>
+          
+          <div class="form-message" id="login-message"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/login.js"></script>
+  <script src="init-test-data.js"></script>
+</body>
+</html>

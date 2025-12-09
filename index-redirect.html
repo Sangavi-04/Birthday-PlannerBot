@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Redirecting...</title>
+  <script src="assets/js/auth.js"></script>
+  <script>
+    // Check if user is logged in
+    const currentUser = getCurrentUser();
+    
+    if (currentUser) {
+      // User is logged in, redirect to dashboard
+      if (currentUser.userType === 'admin') {
+        window.location.href = 'admin-dashboard.html';
+      } else {
+        window.location.href = 'home.html';
+      }
+    } else {
+      // User is not logged in, redirect to welcome page
+      window.location.href = 'welcome.html';
+    }
+  </script>
+</head>
+<body>
+  <p>Redirecting...</p>
+</body>
+</html>
+

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Login Fix - BirthdayPlannerBot</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="login-first-page">
+    <div class="container login-first-container">
+      <div class="login-first-left">
+        <div class="login-first-brand">
+          <span class="logo">BP</span>
+          <span class="brand-name">BirthdayPlannerBot</span>
+        </div>
+        <h1>Test Login Fix</h1>
+        <p>Testing the fixed login functionality.</p>
+        <div class="features">
+          <div class="feature">
+            <span class="check">✓</span>
+            <span>Simplified login process</span>
+          </div>
+          <div class="feature">
+            <span class="check">✓</span>
+            <span>Direct form handling</span>
+          </div>
+          <div class="feature">
+            <span class="check">✓</span>
+            <span>Console debugging</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="auth-card">
+        <div class="auth-header">
+          <h1>Test Login Fix</h1>
+          <p>Testing the fixed login functionality</p>
+        </div>
+        
+        <form class="auth-form" id="login-form">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="remember" name="remember">
+              <span>Remember me</span>
+            </label>
+          </div>
+          
+          <button type="submit" class="btn primary btn-block">Login to Account</button>
+          
+          <div class="auth-footer">
+            <p>Back to <a href="login.html">Main Login</a> | <a href="debug-login.html">Debug Login</a></p>
+          </div>
+          
+          <div class="form-message" id="login-message"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Test Login Fix Functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('Test login fix script loaded');
+      
+      const loginForm = document.getElementById('login-form');
+      const messageDiv = document.getElementById('login-message');
+      
+      // Check if form exists
+      if (!loginForm) {
+        console.error('Login form not found!');
+        return;
+      }
+      
+      console.log('Login form found, attaching event listener');
+      
+      // Handle form submission
+      loginForm.addEventListener('submit', function(e) {
+        console.log('Form submission triggered');
+        e.preventDefault();
+        
+        // Get form values
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        
+        if (!emailInput || !passwordInput) {
+          console.error('Email or password input not found!');
+          return;
+        }
+        
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+        
+        console.log('Email:', email);
+        console.log('Password length:', password.length);
+        
+        // Simple validation
+        if (!email || !password) {
+          showMessage(messageDiv, 'Please fill in all fields.', 'error');
+          return;
+        }
+        
+        // Email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+          showMessage(messageDiv, 'Please enter a valid email address.', 'error');
+          return;
+        }
+        
+        // Password validation (minimum 6 characters)
+        if (password.length < 6) {
+          showMessage(messageDiv, 'Password must be at least 6 characters long.', 'error');
+          return;
+        }
+        
+        // Login successful
+        showMessage(messageDiv, 'Login successful! Redirecting...', 'success');
+        
+        // Store user session
+        localStorage.setItem('userEmail', email);
+        localStorage.setItem('isLoggedIn', 'true');
+        
+        // Redirect to homepage after successful login
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 1500);
+      });
+      
+      // Show message function
+      function showMessage(element, message, type) {
+        if (!element) {
+          console.error('Message element not found!');
+          return;
+        }
+        
+        element.textContent = message;
+        element.className = `form-message ${type}`;
+        element.style.display = 'block';
+        
+        // Auto hide after 5 seconds for error messages
+        if (type === 'error') {
+          setTimeout(() => {
+            element.style.display = 'none';
+          }, 5000);
+        }
+      }
+      
+      console.log('Test login fix functionality initialized');
+    });
+  </script>
+</body>
+</html>

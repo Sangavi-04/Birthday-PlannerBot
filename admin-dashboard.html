@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Dashboard – BirthdayPlannerBot</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="admin-dashboard.html">
+        <span class="logo">BP</span>
+        <span>BirthdayPlannerBot</span>
+      </a>
+      <nav class="navlinks">
+        <a href="admin-dashboard.html" class="active">Dashboard</a>
+        <a href="#customers">Customers</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#analytics">Analytics</a>
+      </nav>
+      <div class="cta">
+        <span class="user-name" id="admin-name">Admin</span>
+        <button class="btn secondary" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section dashboard-section">
+      <div class="container">
+        <div class="dashboard-header">
+          <h1>Admin Dashboard <i class="fas fa-tachometer-alt"></i></h1>
+          <p>Manage users, bookings, and system settings</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="dashboard-stats">
+          <div class="stat-card">
+            <div class="stat-icon users">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="total-users">0</h3>
+              <p>Total Users</p>
+            </div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-icon bookings">
+              <i class="fas fa-calendar-check"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="total-bookings">0</h3>
+              <p>Total Bookings</p>
+            </div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-icon reviews">
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="total-reviews">0</h3>
+              <p>Total Reviews</p>
+            </div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-icon revenue">
+              <i class="fas fa-dollar-sign"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="total-revenue">$0</h3>
+              <p>Revenue</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="admin-tabs">
+          <button class="tab-btn active" onclick="showTab('dashboard')">Dashboard</button>
+          <button class="tab-btn" onclick="showTab('customers')">Customers</button>
+          <button class="tab-btn" onclick="showTab('reviews')">Reviews</button>
+          <button class="tab-btn" onclick="showTab('analytics')">Analytics</button>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content">
+          <!-- Dashboard Tab -->
+          <div id="dashboard-tab" class="tab-pane active">
+            <div class="dashboard-grid">
+              <div class="dashboard-card admin-card">
+                <div class="card-icon">👥</div>
+                <h3>Manage Users</h3>
+                <p>View and manage all registered users</p>
+                <button class="btn primary" onclick="showTab('customers')">View Users</button>
+              </div>
+
+              <div class="dashboard-card admin-card">
+                <div class="card-icon">📊</div>
+                <h3>Analytics</h3>
+                <p>View system statistics and reports</p>
+                <button class="btn primary" onclick="showTab('analytics')">View Analytics</button>
+              </div>
+
+              <div class="dashboard-card admin-card">
+                <div class="card-icon">⭐</div>
+                <h3>Reviews</h3>
+                <p>Manage user reviews and ratings</p>
+                <button class="btn primary" onclick="showTab('reviews')">View Reviews</button>
+              </div>
+
+              <div class="dashboard-card admin-card">
+                <div class="card-icon">⚙️</div>
+                <h3>Settings</h3>
+                <p>Configure system settings</p>
+                <button class="btn secondary">Open Settings</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customers Tab -->
+          <div id="customers-tab" class="tab-pane">
+            <div class="admin-table-container">
+              <div class="table-header">
+                <h2>Customer Database</h2>
+                <div class="table-actions">
+                  <input type="text" id="search-users" placeholder="Search customers..." onkeyup="searchUsers()">
+                  <button class="btn primary" onclick="refreshUsers()"><i class="fas fa-sync"></i> Refresh</button>
+                </div>
+              </div>
+              
+              <table class="admin-table" id="users-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Type</th>
+                    <th>Registered</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="users-table-body">
+                  <!-- User data will be populated here -->
+                </tbody>
+              </table>
+              
+              <div id="no-users-message" class="no-data-message" style="display: none;">
+                <p>No users found</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reviews Tab -->
+          <div id="reviews-tab" class="tab-pane">
+            <div class="admin-table-container">
+              <div class="table-header">
+                <h2>User Reviews & Ratings</h2>
+                <div class="table-actions">
+                  <select id="review-filter" onchange="filterReviews()">
+                    <option value="all">All Reviews</option>
+                    <option value="approved">Approved</option>
+                    <option value="pending">Pending</option>
+                    <option value="hidden">Hidden</option>
+                  </select>
+                  <button class="btn primary" onclick="refreshReviews()"><i class="fas fa-sync"></i> Refresh</button>
+                </div>
+              </div>
+              
+              <table class="admin-table" id="reviews-table">
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Rating</th>
+                    <th>Review</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="reviews-table-body">
+                  <!-- Review data will be populated here -->
+                </tbody>
+              </table>
+              
+              <div id="no-reviews-message" class="no-data-message" style="display: none;">
+                <p>No reviews found</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Analytics Tab -->
+          <div id="analytics-tab" class="tab-pane">
+            <div class="analytics-container">
+              <h2>System Analytics</h2>
+              
+              <div class="stats-grid">
+                <div class="stat-card large">
+                  <h3 id="analytics-total-users">0</h3>
+                  <p>Total Users</p>
+                </div>
+                <div class="stat-card large">
+                  <h3 id="analytics-admins">0</h3>
+                  <p>Admins</p>
+                </div>
+                <div class="stat-card large">
+                  <h3 id="analytics-regular-users">0</h3>
+                  <p>Regular Users</p>
+                </div>
+              </div>
+              
+              <div class="chart-container">
+                <h3>User Registration Trend</h3>
+                <div class="chart-placeholder">
+                  <p>Chart visualization would appear here</p>
+                  <div class="chart-bars">
+                    <div class="chart-bar" style="height: 60%;"></div>
+                    <div class="chart-bar" style="height: 80%;"></div>
+                    <div class="chart-bar" style="height: 40%;"></div>
+                    <div class="chart-bar" style="height: 90%;"></div>
+                    <div class="chart-bar" style="height: 70%;"></div>
+                    <div class="chart-bar" style="height: 85%;"></div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="ratings-summary">
+                <h3>Ratings Summary</h3>
+                <div class="rating-bars">
+                  <div class="rating-bar">
+                    <span>5 stars</span>
+                    <div class="bar-container">
+                      <div class="bar-fill" style="width: 70%;"></div>
+                    </div>
+                    <span>70%</span>
+                  </div>
+                  <div class="rating-bar">
+                    <span>4 stars</span>
+                    <div class="bar-container">
+                      <div class="bar-fill" style="width: 50%;"></div>
+                    </div>
+                    <span>50%</span>
+                  </div>
+                  <div class="rating-bar">
+                    <span>3 stars</span>
+                    <div class="bar-container">
+                      <div class="bar-fill" style="width: 30%;"></div>
+                    </div>
+                    <span>30%</span>
+                  </div>
+                  <div class="rating-bar">
+                    <span>2 stars</span>
+                    <div class="bar-container">
+                      <div class="bar-fill" style="width: 10%;"></div>
+                    </div>
+                    <span>10%</span>
+                  </div>
+                  <div class="rating-bar">
+                    <span>1 star</span>
+                    <div class="bar-container">
+                      <div class="bar-fill" style="width: 5%;"></div>
+                    </div>
+                    <span>5%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Edit User Modal -->
+  <div id="edit-user-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeEditUserModal()">&times;</span>
+      <h2>Edit User</h2>
+      <form id="edit-user-form">
+        <input type="hidden" id="edit-user-id">
+        <div class="form-group">
+          <label for="edit-first-name">First Name</label>
+          <input type="text" id="edit-first-name" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-last-name">Last Name</label>
+          <input type="text" id="edit-last-name" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-email">Email</label>
+          <input type="email" id="edit-email" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-phone">Phone</label>
+          <input type="tel" id="edit-phone" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-user-type">User Type</label>
+          <select id="edit-user-type">
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn secondary" onclick="closeEditUserModal()">Cancel</button>
+          <button type="submit" class="btn primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeDeleteModal()">&times;</span>
+      <h2>Confirm Deletion</h2>
+      <p>Are you sure you want to delete this user? This action cannot be undone.</p>
+      <div class="form-actions">
+        <button type="button" class="btn secondary" onclick="closeDeleteModal()">Cancel</button>
+        <button type="button" class="btn danger" id="confirm-delete-btn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container cols">
+      <div>
+        <strong>BirthdayPlannerBot</strong>
+        <p>Admin Panel</p>
+        <small>© <span id="year"></span> BirthdayPlannerBot</small>
+      </div>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script>
+    // Check admin access
+    const currentUser = getCurrentUser();
+    if (!currentUser || currentUser.userType !== 'admin') {
+      window.location.href = 'login.html';
+    } else {
+      document.getElementById('admin-name').textContent = currentUser.firstName;
+      // Load dashboard data
+      loadDashboardData();
+    }
+
+    // Load dashboard statistics
+    function loadDashboardData() {
+      const users = JSON.parse(localStorage.getItem('birthdaybot_users') || '{}');
+      const userCount = Object.keys(users).length;
+      const adminCount = Object.values(users).filter(u => u.userType === 'admin').length;
+      const regularUserCount = userCount - adminCount;
+      
+      // Update dashboard stats
+      document.getElementById('total-users').textContent = userCount;
+      document.getElementById('analytics-total-users').textContent = userCount;
+      document.getElementById('analytics-admins').textContent = adminCount;
+      document.getElementById('analytics-regular-users').textContent = regularUserCount;
+      
+      // Load users table
+      loadUsersTable();
+      
+      // Load reviews table
+      loadReviewsTable();
+    }
+
+    // Tab navigation
+    function showTab(tabName) {
+      // Hide all tabs
+      document.querySelectorAll('.tab-pane').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      
+      // Remove active class from all tab buttons
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      
+      // Show selected tab
+      document.getElementById(tabName + '-tab').classList.add('active');
+      
+      // Add active class to clicked button
+      event.target.classList.add('active');
+      
+      // Load data if needed
+      if (tabName === 'customers') {
+        loadUsersTable();
+      } else if (tabName === 'reviews') {
+        loadReviewsTable();
+      }
+    }
+
+    // Load users table
+    function loadUsersTable() {
+      const users = JSON.parse(localStorage.getItem('birthdaybot_users') || '{}');
+      const tbody = document.getElementById('users-table-body');
+      
+      // Clear existing content
+      tbody.innerHTML = '';
+      
+      if (Object.keys(users).length === 0) {
+        document.getElementById('no-users-message').style.display = 'block';
+        return;
+      }
+      
+      document.getElementById('no-users-message').style.display = 'none';
+      
+      Object.values(users).forEach(user => {
+        const date = new Date(user.createdAt).toLocaleDateString();
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${user.firstName} ${user.lastName}</td>
+          <td>${user.email}</td>
+          <td>${user.phone}</td>
+          <td><span class="badge ${user.userType}">${user.userType}</span></td>
+          <td>${date}</td>
+          <td>
+            <button class="btn small primary" onclick="editUser('${user.email}')"><i class="fas fa-edit"></i></button>
+            <button class="btn small danger" onclick="deleteUser('${user.email}')"><i class="fas fa-trash"></i></button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    // Load reviews table
+    function loadReviewsTable() {
+      // For demo purposes, we'll create some sample reviews
+      const reviews = [
+        {
+          id: 1,
+          user: 'John Doe',
+          email: 'john@example.com',
+          rating: 5,
+          review: 'Excellent service! The birthday planning was flawless.',
+          date: '2023-05-15',
+          status: 'approved'
+        },
+        {
+          id: 2,
+          user: 'Jane Smith',
+          email: 'jane@example.com',
+          rating: 4,
+          review: 'Great experience, but could use some improvements.',
+          date: '2023-06-20',
+          status: 'approved'
+        },
+        {
+          id: 3,
+          user: 'Mike Johnson',
+          email: 'mike@example.com',
+          rating: 3,
+          review: 'Average service, nothing special.',
+          date: '2023-07-10',
+          status: 'pending'
+        }
+      ];
+      
+      const tbody = document.getElementById('reviews-table-body');
+      tbody.innerHTML = '';
+      
+      if (reviews.length === 0) {
+        document.getElementById('no-reviews-message').style.display = 'block';
+        return;
+      }
+      
+      document.getElementById('no-reviews-message').style.display = 'none';
+      
+      reviews.forEach(review => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${review.user}</td>
+          <td>
+            <div class="rating">
+              ${'★'.repeat(review.rating)}
+              ${'☆'.repeat(5 - review.rating)}
+            </div>
+          </td>
+          <td>${review.review}</td>
+          <td>${review.date}</td>
+          <td><span class="badge ${review.status}">${review.status}</span></td>
+          <td>
+            <button class="btn small primary" onclick="approveReview(${review.id})"><i class="fas fa-check"></i></button>
+            <button class="btn small warning" onclick="hideReview(${review.id})"><i class="fas fa-eye-slash"></i></button>
+            <button class="btn small danger" onclick="deleteReview(${review.id})"><i class="fas fa-trash"></i></button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    // Search users
+    function searchUsers() {
+      const searchTerm = document.getElementById('search-users').value.toLowerCase();
+      const rows = document.querySelectorAll('#users-table-body tr');
+      
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(searchTerm) ? '' : 'none';
+      });
+    }
+
+    // Refresh users
+    function refreshUsers() {
+      loadUsersTable();
+      document.getElementById('search-users').value = '';
+    }
+
+    // Refresh reviews
+    function refreshReviews() {
+      loadReviewsTable();
+    }
+
+    // Filter reviews
+    function filterReviews() {
+      // In a real implementation, this would filter the reviews based on status
+      loadReviewsTable();
+    }
+
+    // Edit user
+    function editUser(email) {
+      const users = JSON.parse(localStorage.getItem('birthdaybot_users') || '{}');
+      const user = users[email];
+      
+      if (user) {
+        document.getElementById('edit-user-id').value = email;
+        document.getElementById('edit-first-name').value = user.firstName;
+        document.getElementById('edit-last-name').value = user.lastName;
+        document.getElementById('edit-email').value = user.email;
+        document.getElementById('edit-phone').value = user.phone;
+        document.getElementById('edit-user-type').value = user.userType;
+        
+        document.getElementById('edit-user-modal').style.display = 'block';
+      }
+    }
+
+    // Close edit user modal
+    function closeEditUserModal() {
+      document.getElementById('edit-user-modal').style.display = 'none';
+    }
+
+    // Save user changes
+    document.getElementById('edit-user-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const email = document.getElementById('edit-user-id').value;
+      const users = JSON.parse(localStorage.getItem('birthdaybot_users') || '{}');
+      
+      if (users[email]) {
+        users[email].firstName = document.getElementById('edit-first-name').value;
+        users[email].lastName = document.getElementById('edit-last-name').value;
+        users[email].email = document.getElementById('edit-email').value;
+        users[email].phone = document.getElementById('edit-phone').value;
+        users[email].userType = document.getElementById('edit-user-type').value;
+        
+        localStorage.setItem('birthdaybot_users', JSON.stringify(users));
+        closeEditUserModal();
+        loadUsersTable();
+        loadDashboardData();
+      }
+    });
+
+    // Delete user
+    function deleteUser(email) {
+      document.getElementById('confirm-delete-btn').onclick = function() {
+        const users = JSON.parse(localStorage.getItem('birthdaybot_users') || '{}');
+        delete users[email];
+        localStorage.setItem('birthdaybot_users', JSON.stringify(users));
+        closeDeleteModal();
+        loadUsersTable();
+        loadDashboardData();
+      };
+      
+      document.getElementById('delete-modal').style.display = 'block';
+    }
+
+    // Close delete modal
+    function closeDeleteModal() {
+      document.getElementById('delete-modal').style.display = 'none';
+    }
+
+    // Review actions
+    function approveReview(id) {
+      alert('Review approved (ID: ' + id + ')');
+      loadReviewsTable();
+    }
+
+    function hideReview(id) {
+      alert('Review hidden (ID: ' + id + ')');
+      loadReviewsTable();
+    }
+
+    function deleteReview(id) {
+      if (confirm('Are you sure you want to delete this review?')) {
+        alert('Review deleted (ID: ' + id + ')');
+        loadReviewsTable();
+      }
+    }
+
+    // Close modals when clicking outside
+    window.onclick = function(event) {
+      const editModal = document.getElementById('edit-user-modal');
+      const deleteModal = document.getElementById('delete-modal');
+      
+      if (event.target === editModal) {
+        closeEditUserModal();
+      }
+      
+      if (event.target === deleteModal) {
+        closeDeleteModal();
+      }
+    }
+  </script>
+</body>
+</html>

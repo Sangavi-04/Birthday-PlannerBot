@@ -1,0 +1,15 @@
+# API Keys and Configuration
+# Uncomment the line below if you want to protect config.js from git commits
+# assets/js/config.js
+
+# Environment files
+.env
+.env.local
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

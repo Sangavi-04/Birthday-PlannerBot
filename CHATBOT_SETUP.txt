@@ -1,0 +1,82 @@
+# 🤖 Live AI Chatbot Setup Instructions
+
+## Your chatbot has been upgraded with TWO modes:
+
+### ✅ **Current Mode: Enhanced Demo Mode**
+- Works **immediately** without any setup
+- Uses intelligent pattern matching for conversational responses
+- Remembers context during the conversation
+- Provides personalized party planning suggestions
+- **No API key needed**
+
+### 🚀 **Optional: Live AI Mode (Google Gemini)**
+For truly dynamic, never-repeating AI conversations:
+
+#### How to Enable:
+
+**Option 1: Using Browser Console** (Recommended)
+1. Open any page with the chatbot
+2. Press **F12** to open Developer Tools
+3. Go to the **Console** tab
+4. Get your free API key from: https://makersuite.google.com/app/apikey
+5. Type this command and press Enter:
+   ```javascript
+   setGeminiApiKey("YOUR_API_KEY_HERE")
+   ```
+6. Refresh the page - Live AI is now active! ✨
+
+**Option 2: Edit Configuration File**
+1. Open: `assets/js/api-config.js`
+2. Find line 10: `GEMINI_API_KEY: 'YOUR_API_KEY_HERE',`
+3. Replace `YOUR_API_KEY_HERE` with your actual API key
+4. Save the file and refresh your browser
+
+#### Getting a Free API Key:
+1. Visit: https://makersuite.google.com/app/apikey
+2. Sign in with your Google account
+3. Click **"Create API Key"**
+4. Copy the generated key
+5. Use it in either Option 1 or Option 2 above
+
+## ✨ What's New:
+
+### Enhanced Demo Mode Features:
+- **Smart Context Tracking** - Remembers your preferences throughout the conversation
+- **Dynamic Responses** - Tailored responses based on age category (Kids, Teens, Adults, Couples, Grandparents)
+- **Budget-Aware** - Suggests options based on your budget range
+- **Theme Intelligence** - Provides theme-specific recommendations
+- **Interactive Buttons** - Quick selection options for faster planning
+- **Personalized Plans** - Generates complete party plans with decorations, activities, food, and entertainment
+
+### Live AI Mode Features (When Enabled):
+- **Truly Conversational** - Natural language understanding with Google's Gemini AI
+- **Never Repeats** - Each response is uniquely generated
+- **Context Memory** - Remembers entire conversation history
+- **Creative Suggestions** - AI-powered party planning ideas
+- **Unlimited Knowledge** - Can answer complex party planning questions
+- **Adaptive Responses** - Learns from your preferences during the chat
+
+## 🎯 How It Works:
+
+1. **Without API Key**: Uses enhanced pattern matching (works great!)
+2. **With API Key**: Uses Google's Gemini AI (even more dynamic!)
+
+Both modes are excellent for party planning. The enhanced demo mode is already very intelligent and conversational!
+
+## 📝 Notes:
+
+- Your API key is stored securely in browser localStorage
+- The chatbot automatically switches to Live AI mode when a valid API key is detected
+- You can clear your API key anytime by running: `localStorage.removeItem('birthdaybot_api_key')`
+- Free tier of Gemini API includes 60 requests per minute
+
+## 🔍 Check Current Mode:
+
+Open Developer Console (F12) and look for one of these messages:
+- `✅ Live AI Mode: ENABLED` - Using Google Gemini AI
+- `⚠️ Demo Mode: Using intelligent pattern matching` - Using enhanced pattern matching
+
+---
+
+**Your chatbot is ready to use RIGHT NOW with the enhanced demo mode!** 🎉
+The Live AI mode is optional for even more dynamic conversations.

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard Test - BirthdayPlannerBot</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="login-first-page">
+    <div class="container login-first-container">
+      <div class="login-first-left">
+        <div class="login-first-brand">
+          <span class="logo">BP</span>
+          <span class="brand-name">BirthdayPlannerBot</span>
+        </div>
+        <h1>Admin Dashboard Test</h1>
+        <p>Test the complete admin functionality of the BirthdayPlannerBot platform.</p>
+        <div class="features">
+          <div class="feature">
+            <span class="check">✓</span>
+            <span>Admin Authentication</span>
+          </div>
+          <div class="feature">
+            <span class="check">✓</span>
+            <span>User Management</span>
+          </div>
+          <div class="feature">
+            <span class="check">✓</span>
+            <span>Review Moderation</span>
+          </div>
+          <div class="feature">
+            <span class="check">✓</span>
+            <span>Analytics Dashboard</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="auth-card">
+        <div class="auth-header">
+          <h1>Admin Dashboard Test</h1>
+          <p>Complete workflow verification</p>
+        </div>
+        
+        <div style="text-align: center; padding: 20px;">
+          <h3>Test Steps:</h3>
+          <ol style="text-align: left; margin: 20px 0; line-height: 1.8;">
+            <li>Click "Admin Login" to access the admin dashboard</li>
+            <li>Use default credentials: admin@birthdaybot.com / admin123</li>
+            <li>Navigate through dashboard sections</li>
+            <li>Test user management features</li>
+            <li>Test review moderation features</li>
+          </ol>
+          
+          <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin: 30px 0;">
+            <a href="admin-login.html" class="btn primary">Admin Login</a>
+            <a href="admin-dashboard.html" class="btn secondary">Direct Dashboard Access</a>
+          </div>
+          
+          <div style="margin-top: 20px;">
+            <button id="clear-data" class="btn secondary" style="font-size: 14px;">Reset Test Data</button>
+            <p id="status" style="margin-top: 15px; font-size: 14px;"></p>
+          </div>
+        </div>
+        
+        <div class="auth-footer">
+          <p><a href="index.html">Back to Main Page</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const clearButton = document.getElementById('clear-data');
+      const status = document.getElementById('status');
+      
+      if (clearButton) {
+        clearButton.addEventListener('click', function() {
+          // Clear all test data
+          localStorage.removeItem('birthdaybot_users');
+          localStorage.removeItem('birthdaybot_current_user');
+          
+          status.textContent = 'All admin test data cleared!';
+          status.style.color = 'green';
+          
+          setTimeout(() => {
+            status.textContent = '';
+          }, 3000);
+        });
+      }
+      
+      // Show current admin status
+      const currentUser = JSON.parse(localStorage.getItem('birthdaybot_current_user') || 'null');
+      
+      if (currentUser && currentUser.userType === 'admin') {
+        status.innerHTML = `Currently logged in as admin: <strong>${currentUser.firstName} ${currentUser.lastName}</strong>`;
+        status.style.color = 'green';
+      } else {
+        status.textContent = 'Not currently logged in as admin';
+        status.style.color = '#666';
+      }
+    });
+  </script>
+</body>
+</html>

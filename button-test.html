@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button Test - BirthdayPlannerBot</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="login-first-page">
+    <div class="container login-first-container">
+      <div class="login-first-left">
+        <div class="login-first-brand">
+          <span class="logo">BP</span>
+          <span class="brand-name">BirthdayPlannerBot</span>
+        </div>
+        <h1>Button Test</h1>
+        <p>Testing that the login button is enabled and working correctly.</p>
+      </div>
+      
+      <div class="auth-card">
+        <div class="auth-header">
+          <h1>Button Test</h1>
+          <p>Verify the login button functionality</p>
+        </div>
+        
+        <div style="text-align: center; padding: 20px;">
+          <button id="test-button" class="btn primary btn-block">Click Me - I'm Enabled!</button>
+          <p id="result" style="margin-top: 20px; font-weight: bold;"></p>
+        </div>
+        
+        <div class="auth-footer">
+          <p><a href="login.html">Back to Login</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const testButton = document.getElementById('test-button');
+      const result = document.getElementById('result');
+      
+      if (testButton) {
+        testButton.addEventListener('click', function() {
+          result.textContent = 'Button clicked successfully! The login button should work the same way.';
+          result.style.color = 'green';
+          
+          // Change button text temporarily
+          const originalText = testButton.textContent;
+          testButton.textContent = 'Clicked!';
+          testButton.disabled = true;
+          
+          setTimeout(() => {
+            testButton.textContent = originalText;
+            testButton.disabled = false;
+          }, 1000);
+        });
+        
+        // Log to console that the button is ready
+        console.log('Test button is ready and enabled');
+      } else {
+        console.error('Test button not found');
+      }
+    });
+  </script>
+</body>
+</html>

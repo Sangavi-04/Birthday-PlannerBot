@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>User Dashboard – BirthdayPlannerBot</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="logo">BP</span>
+        <span>BirthdayPlannerBot</span>
+      </a>
+      <nav class="navlinks">
+        <a href="index.html">Home</a>
+        <a href="planning.html">Planning</a>
+        <a href="services.html">Services</a>
+        <a href="pricing.html">Pricing</a>
+      </nav>
+      <div class="cta">
+        <span class="user-name" id="user-name">User</span>
+        <button class="btn secondary" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section dashboard-section">
+      <div class="container">
+        <div class="dashboard-header">
+          <h1>Welcome back, <span id="dashboard-name"></span>! 👋</h1>
+          <p>Manage your party plans and bookings</p>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="dashboard-card">
+            <div class="card-icon">🎉</div>
+            <h3>My Party Plans</h3>
+            <p>View and manage your birthday party plans</p>
+            <a href="planning.html" class="btn primary">View Plans</a>
+          </div>
+
+          <div class="dashboard-card">
+            <div class="card-icon">📋</div>
+            <h3>Checklist</h3>
+            <p>Complete your party planning checklist</p>
+            <a href="home.html" class="btn primary">Go to Homepage</a>
+          </div>
+
+          <div class="dashboard-card">
+            <div class="card-icon">💬</div>
+            <h3>AI Assistant</h3>
+            <p>Chat with our AI party planning assistant</p>
+            <button class="btn primary" onclick="openChatbot()">Open Chat</button>
+          </div>
+
+          <div class="dashboard-card">
+            <div class="card-icon">⚙️</div>
+            <h3>Profile Settings</h3>
+            <p>Update your account information</p>
+            <button class="btn secondary">Edit Profile</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container cols">
+      <div>
+        <strong>BirthdayPlannerBot</strong>
+        <p>Make every birthday unforgettable.</p>
+        <small>© <span id="year"></span> BirthdayPlannerBot</small>
+      </div>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/api-config.js"></script>
+  <script src="assets/js/chatbot.js"></script>
+  <script>
+    // Load user info
+    const currentUser = getCurrentUser();
+    if (!currentUser) {
+      window.location.href = 'login.html';
+    } else {
+      document.getElementById('dashboard-name').textContent = currentUser.firstName;
+      document.getElementById('user-name').textContent = currentUser.firstName;
+    }
+
+    function openChatbot() {
+      const chatbotToggle = document.getElementById('chatbot-toggle');
+      if (chatbotToggle) {
+        chatbotToggle.click();
+      }
+    }
+  </script>
+</body>
+</html>
+

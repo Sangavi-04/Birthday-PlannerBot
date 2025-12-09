@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Login - BirthdayPlannerBot</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="login-first-page">
+    <div class="container login-first-container">
+      <div class="login-first-left">
+        <div class="login-first-brand">
+          <span class="logo">BP</span>
+          <span class="brand-name">BirthdayPlannerBot</span>
+        </div>
+        <h1>Test Login Functionality</h1>
+        <p>This page is for testing the login button functionality.</p>
+        <div class="features">
+          <div class="feature">
+            <span class="check">✓</span>
+            <span>Login button should be enabled</span>
+          </div>
+          <div class="feature">
+            <span class="check">✓</span>
+            <span>Form validation should work</span>
+          </div>
+          <div class="feature">
+            <span class="check">✓</span>
+            <span>Successful login redirects to index.html</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="auth-card">
+        <div class="auth-header">
+          <h1>Test Login</h1>
+          <p>Testing login button functionality</p>
+        </div>
+        
+        <form class="auth-form" id="login-form">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="remember" name="remember">
+              <span>Remember me</span>
+            </label>
+          </div>
+          
+          <button type="submit" class="btn primary btn-block">Login to Account</button>
+          
+          <div class="auth-footer">
+            <p>Back to <a href="login.html">Main Login</a></p>
+          </div>
+          
+          <div class="form-message" id="login-message"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const loginForm = document.getElementById('login-form');
+      const messageDiv = document.getElementById('login-message');
+      
+      // Handle form submission
+      if (loginForm) {
+        loginForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          // Get form values
+          const email = document.getElementById('email').value.trim();
+          const password = document.getElementById('password').value;
+          
+          // Simple validation
+          if (!email || !password) {
+            showMessage(messageDiv, 'Please fill in all fields.', 'error');
+            return;
+          }
+          
+          // Email validation
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(email)) {
+            showMessage(messageDiv, 'Please enter a valid email address.', 'error');
+            return;
+          }
+          
+          // Password validation (minimum 6 characters)
+          if (password.length < 6) {
+            showMessage(messageDiv, 'Password must be at least 6 characters long.', 'error');
+            return;
+          }
+          
+          // Show success message and redirect
+          showMessage(messageDiv, 'Login successful! Redirecting...', 'success');
+          
+          // Store user session
+          localStorage.setItem('userEmail', email);
+          localStorage.setItem('isLoggedIn', 'true');
+          
+          // Redirect to homepage after successful login
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 1500);
+        });
+      }
+      
+      // Show message function
+      function showMessage(element, message, type) {
+        element.textContent = message;
+        element.className = `form-message ${type}`;
+        element.style.display = 'block';
+        
+        // Auto hide after 5 seconds for error messages
+        if (type === 'error') {
+          setTimeout(() => {
+            element.style.display = 'none';
+          }, 5000);
+        }
+      }
+    });
+  </script>
+</body>
+</html>

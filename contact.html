@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us – BirthdayPlannerBot</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="index.html"><span class="logo">BP</span><span>BirthdayPlannerBot</span></a>
+      <nav class="navlinks">
+        <a href="planning.html">Planning</a>
+        <a href="services.html">Services</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="testimonials.html">Reviews</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+      <div class="cta">
+        <a class="btn primary" href="pricing.html">Get Started</a>
+        <button class="btn secondary menu-btn">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1>Contact Us</h1>
+        
+        <div style="text-align:center;margin:20px 0;">
+          <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800&auto=format&fit=crop" alt="Get in touch" style="border-radius:15px;max-width:100%;height:200px;object-fit:cover;"/>
+        </div>
+
+        <div class="grid cols-2">
+          <div class="card pad">
+            <h3>Get in Touch</h3>
+            <p>Phone: +91 XXXXXXXXXX<br/>Email: support@birthdayplannerbot.com<br/>Address: Your Business Address<br/>Business Hours: Mon–Sat, 9 AM – 7 PM</p>
+          </div>
+          <div class="card pad">
+            <h3>Contact Form</h3>
+            <form class="form needs-validation">
+              <div class="input"><label for="cname">Name</label><input id="cname" name="name" required /></div>
+              <div class="input"><label for="cemail">Email</label><input id="cemail" type="email" name="email" required /></div>
+              <div class="input"><label for="cphone">Phone</label><input id="cphone" name="phone" /></div>
+              <div class="input"><label for="ctype">Event Type</label><input id="ctype" name="event_type" /></div>
+              <div class="input"><label for="cdate">Preferred Date</label><input id="cdate" type="date" name="date" /></div>
+              <div class="input"><label for="cmsg">Message</label><textarea id="cmsg" name="message"></textarea></div>
+              <div class="form-output notice" style="display:block"></div>
+              <button class="btn primary" type="submit">Submit</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container cols">
+      <div><strong>BirthdayPlannerBot</strong><p>We're here to help.</p></div>
+      <div><strong>Explore</strong><div><a href="services.html">Services</a></div><div><a href="pricing.html">Pricing</a></div></div>
+      <div><strong>Support</strong><div><a href="faq.html">FAQ</a></div><div><a href="payment.html">Payments</a></div></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/api-config.js"></script>
+  <script src="assets/js/chatbot.js"></script>
+</body>
+</html>

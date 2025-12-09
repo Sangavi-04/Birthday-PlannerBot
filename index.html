@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BirthdayPlannerBot</title>
+</head>
+<body>
+  <script>
+    // Check if user is logged in
+    if (localStorage.getItem('isLoggedIn') === 'true') {
+      // Redirect to home page if logged in
+      window.location.href = 'home.html';
+    } else {
+      // Redirect to login page if not logged in
+      window.location.href = 'login.html';
+    }
+  </script>
+</body>
+</html>

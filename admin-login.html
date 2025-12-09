@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login - BirthdayPlannerBot</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="login-first-page">
+    <div class="container login-first-container">
+      <div class="login-first-left">
+        <div class="login-first-brand">
+          <span class="logo">BP</span>
+          <span class="brand-name">BirthdayPlannerBot</span>
+        </div>
+        <h1>Admin Dashboard Access</h1>
+        <p>Secure administrator portal for managing the BirthdayPlannerBot platform.</p>
+        <div class="features">
+          <div class="feature">
+            <span class="check">✓</span>
+            <span>User Management</span>
+          </div>
+          <div class="feature">
+            <span class="check">✓</span>
+            <span>Booking Oversight</span>
+          </div>
+          <div class="feature">
+            <span class="check">✓</span>
+            <span>Analytics & Reports</span>
+          </div>
+          <div class="feature">
+            <span class="check">✓</span>
+            <span>System Configuration</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="auth-card">
+        <div class="auth-header">
+          <h1>Administrator Login</h1>
+          <p>Access the admin dashboard</p>
+        </div>
+        
+        <form class="auth-form" id="admin-login-form">
+          <div class="form-group">
+            <label for="email">Admin Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter your admin email" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="remember" name="remember">
+              <span>Remember me</span>
+            </label>
+          </div>
+          
+          <button type="submit" class="btn primary btn-block">Access Dashboard</button>
+          
+          <div class="auth-footer">
+            <p><a href="login.html">← Back to User Login</a></p>
+          </div>
+          
+          <div class="form-message" id="login-message"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const loginForm = document.getElementById('admin-login-form');
+      const messageDiv = document.getElementById('login-message');
+      
+      if (loginForm) {
+        loginForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          const email = document.getElementById('email').value.trim();
+          const password = document.getElementById('password').value;
+          const rememberMe = document.getElementById('remember').checked;
+          
+          // Get users
+          const users = JSON.parse(localStorage.getItem('birthdaybot_users') || '{}');
+          
+          // Check if user exists
+          if (!users[email]) {
+            showMessage(messageDiv, 'Admin user not found.', 'error');
+            return;
+          }
+          
+          const user = users[email];
+          
+          // Verify password
+          if (user.password !== password) {
+            showMessage(messageDiv, 'Incorrect password.', 'error');
+            return;
+          }
+          
+          // Verify user is admin
+          if (user.userType !== 'admin') {
+            showMessage(messageDiv, 'Access denied. Admin privileges required.', 'error');
+            return;
+          }
+          
+          // Login successful
+          const userData = {
+            email: user.email,
+            firstName: user.firstName,
+            lastName: user.lastName,
+            userType: user.userType,
+            phone: user.phone
+          };
+          
+          // Save current user
+          localStorage.setItem('birthdaybot_current_user', JSON.stringify(userData));
+          
+          // Show success message
+          showMessage(messageDiv, 'Login successful! Redirecting to dashboard...', 'success');
+          
+          // Redirect to admin dashboard
+          setTimeout(() => {
+            window.location.href = 'admin-dashboard.html';
+          }, 1500);
+        });
+      }
+      
+      // Show message function
+      function showMessage(element, message, type) {
+        if (!element) return;
+        
+        element.textContent = message;
+        element.className = `form-message ${type}`;
+        element.style.display = 'block';
+        
+        // Auto hide after 5 seconds for error messages
+        if (type === 'error') {
+          setTimeout(() => {
+            element.style.display = 'none';
+          }, 5000);
+        }
+      }
+    });
+  </script>
+</body>
+</html>

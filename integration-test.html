@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Integration Test - BirthdayPlannerBot</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="login-first-page">
+    <div class="container login-first-container">
+      <div class="login-first-left">
+        <div class="login-first-brand">
+          <span class="logo">BP</span>
+          <span class="brand-name">BirthdayPlannerBot</span>
+        </div>
+        <h1>Integration Test</h1>
+        <p>Testing the complete login and registration flow.</p>
+        <div class="features">
+          <div class="feature">
+            <span class="check">✓</span>
+            <span>Registration to Login flow</span>
+          </div>
+          <div class="feature">
+            <span class="check">✓</span>
+            <span>Login to Home redirect</span>
+          </div>
+          <div class="feature">
+            <span class="check">✓</span>
+            <span>Session management</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="auth-card">
+        <div class="auth-header">
+          <h1>Integration Test</h1>
+          <p>Test the complete authentication flow</p>
+        </div>
+        
+        <div style="text-align: center; padding: 20px;">
+          <h3>Test Steps:</h3>
+          <ol style="text-align: left; margin: 20px 0; line-height: 1.8;">
+            <li>Click "Register" to create a new account</li>
+            <li>Fill in registration form and submit</li>
+            <li>You should be redirected to login page</li>
+            <li>Log in with your new credentials</li>
+            <li>You should be redirected to home.html</li>
+          </ol>
+          
+          <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+            <a href="register.html" class="btn primary">Register New Account</a>
+            <a href="login.html" class="btn secondary">Login to Existing Account</a>
+          </div>
+          
+          <div style="margin-top: 30px;">
+            <button id="clear-data" class="btn secondary" style="font-size: 14px;">Clear Test Data</button>
+            <p id="status" style="margin-top: 15px; font-size: 14px;"></p>
+          </div>
+        </div>
+        
+        <div class="auth-footer">
+          <p><a href="index.html">Back to Main Page</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const clearButton = document.getElementById('clear-data');
+      const status = document.getElementById('status');
+      
+      if (clearButton) {
+        clearButton.addEventListener('click', function() {
+          // Clear all test data
+          localStorage.removeItem('registeredUsers');
+          localStorage.removeItem('userEmail');
+          localStorage.removeItem('isLoggedIn');
+          
+          status.textContent = 'All test data cleared!';
+          status.style.color = 'green';
+          
+          setTimeout(() => {
+            status.textContent = '';
+          }, 3000);
+        });
+      }
+      
+      // Show current login status
+      const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+      const userEmail = localStorage.getItem('userEmail');
+      
+      if (isLoggedIn && userEmail) {
+        status.innerHTML = `Currently logged in as: <strong>${userEmail}</strong>`;
+        status.style.color = 'green';
+      } else {
+        status.textContent = 'Not currently logged in';
+        status.style.color = '#666';
+      }
+    });
+  </script>
+</body>
+</html>

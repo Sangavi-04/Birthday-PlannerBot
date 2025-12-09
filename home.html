@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BirthdayPlannerBot – Plan the Perfect Birthday</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="home.html">
+        <span class="logo">BP</span>
+        <span>BirthdayPlannerBot</span>
+      </a>
+      <nav class="navlinks">
+        <a href="planning.html">Planning</a>
+        <a href="services.html">Services</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="testimonials.html">Reviews</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="cta">
+        <span class="user-name" id="user-name"></span>
+        <button class="btn secondary" id="logout-btn" style="display: none;">Logout</button>
+        <a class="btn secondary" href="pricing.html">Explore Ideas</a>
+        <a class="btn primary" href="planning.html">Start Planning Now</a>
+        <button class="btn chat-btn" id="header-chat-btn" title="Chat with us">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </button>
+        <button class="btn secondary" id="header-settings-btn" title="API Settings">⚙️ Settings</button>
+        <button class="btn secondary menu-btn">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container content">
+        <div>
+          <h1>Make Every Birthday Unforgettable – Plan It Perfectly with BirthdayPlannerBot</h1>
+          <p>From kids to grandparents, we help you organize the perfect celebration with personalized plans, checklists, and expert recommendations.</p>
+          <div class="badges">
+            <span class="tag">Kids, Teens, Adults</span>
+            <span class="tag">Themes & Decorations</span>
+            <span class="tag">Gifts & Entertainment</span>
+            <span class="tag">Budget & Payments</span>
+          </div>
+          <div style="margin-top:16px">
+            <a class="btn primary" href="planning.html">Start Planning Now</a>
+            <a class="btn secondary" href="services.html">Explore Ideas</a>
+          </div>
+        </div>
+        <div>
+          <div class="card pad">
+            <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&auto=format&fit=crop" alt="Birthday celebration" style="border-radius:10px;"/>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Birthday Party Checklist Section -->
+    <section class="section checklist-section">
+      <div class="container">
+        <h2>📋 Birthday Party Planning Checklist</h2>
+        <p class="lead">Complete this checklist to get started with your perfect party planning!</p>
+        
+        <div class="checklist-container card pad">
+          <div class="checklist-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" id="checklist-progress"></div>
+            </div>
+            <p class="progress-text"><span id="checklist-count">0</span> of <span id="checklist-total">10</span> completed</p>
+          </div>
+          
+          <div class="checklist-items" id="checklist-items">
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-checkbox" data-item="1">
+              <span class="checkmark"></span>
+              <span class="checklist-text">Decide on party date and time</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-checkbox" data-item="2">
+              <span class="checkmark"></span>
+              <span class="checklist-text">Choose age category (Kids, Teens, Adults, Couples, Grandparents)</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-checkbox" data-item="3">
+              <span class="checkmark"></span>
+              <span class="checklist-text">Select party theme</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-checkbox" data-item="4">
+              <span class="checkmark"></span>
+              <span class="checklist-text">Set budget range</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-checkbox" data-item="5">
+              <span class="checkmark"></span>
+              <span class="checklist-text">Choose venue (Home, Hall, Restaurant, Outdoor)</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-checkbox" data-item="6">
+              <span class="checkmark"></span>
+              <span class="checklist-text">Estimate number of guests</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-checkbox" data-item="7">
+              <span class="checkmark"></span>
+              <span class="checklist-text">Plan decorations and setup</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-checkbox" data-item="8">
+              <span class="checkmark"></span>
+              <span class="checklist-text">Arrange food and cake</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-checkbox" data-item="9">
+              <span class="checkmark"></span>
+              <span class="checklist-text">Plan entertainment and activities</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-checkbox" data-item="10">
+              <span class="checkmark"></span>
+              <span class="checklist-text">Prepare invitations and guest list</span>
+            </label>
+          </div>
+          
+          <div class="checklist-actions" id="checklist-actions" style="display:none;">
+            <div class="checklist-complete-message">
+              <h3>🎉 Congratulations! Checklist Complete!</h3>
+              <p>You're all set! Ready to start planning your perfect birthday party?</p>
+            </div>
+            <div class="checklist-buttons">
+              <a href="planning.html" class="btn primary">Start Planning Now</a>
+              <button class="btn secondary" id="open-chatbot-btn">Chat with AI Assistant</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Stressed About Planning the Perfect Birthday?</h2>
+        <p class="lead">We understand how overwhelming it can be to organize a birthday party alone. Managing decorations, gifts, DJs, cakes, and coordinating everything perfectly can be exhausting. That's why BirthdayPlannerBot is here — to make party planning stress‑free and enjoyable!</p>
+        <div class="grid cols-2">
+          <div class="feature card pad">
+            <div class="icon pink">🎉</div>
+            <div>
+              <h3>Personalized Plans</h3>
+              <p>Tailored for kids, teens, adults, couples, and grandparents.</p>
+            </div>
+          </div>
+          <div class="feature card pad">
+            <div class="icon blue">🗒️</div>
+            <div>
+              <h3>Checklists & Timelines</h3>
+              <p>Never miss a step with built‑in checklists and day‑of timelines.</p>
+            </div>
+          </div>
+          <div class="feature card pad">
+            <div class="icon yellow">🎶</div>
+            <div>
+              <h3>Entertainment & DJs</h3>
+              <p>Book trusted entertainers and DJs effortlessly.</p>
+            </div>
+          </div>
+          <div class="feature card pad">
+            <div class="icon purple">💳</div>
+            <div>
+              <h3>Secure Payments</h3>
+              <p>Integrated payment gateway for smooth bookings.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:#fff">
+      <div class="container">
+        <h2>What You Can Do</h2>
+        <p class="lead">A quick overview of the features available across our pages.</p>
+        <div class="grid cols-3">
+          <div class="kit card">
+            <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?q=80&w=1200&auto=format&fit=crop" alt="Decor"/>
+            <div class="pad">
+              <h3>Decoration Suggestions</h3>
+              <p>Balloons, backdrops, fairy lights, and elegant setups.</p>
+            </div>
+          </div>
+          <div class="kit card">
+            <img src="https://images.unsplash.com/photo-1558403194-611308249627?q=80&w=1200&auto=format&fit=crop" alt="Cake"/>
+            <div class="pad">
+              <h3>Cake & Catering Ideas</h3>
+              <p>Custom cakes and curated menus including dietary options.</p>
+            </div>
+          </div>
+          <div class="kit card">
+            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1200&auto=format&fit=crop" alt="DJ"/>
+            <div class="pad">
+              <h3>Entertainment Booking</h3>
+              <p>Magicians, DJs, bands, and performers for every age.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container cols">
+      <div>
+        <strong>BirthdayPlannerBot</strong>
+        <p>Make every birthday unforgettable.</p>
+        <small>© <span id="year"></span> BirthdayPlannerBot</small>
+      </div>
+      <div>
+        <strong>Explore</strong>
+        <div><a href="planning.html">Planning</a></div>
+        <div><a href="services.html">Services</a></div>
+        <div><a href="pricing.html">Pricing</a></div>
+      </div>
+      <div>
+        <strong>Support</strong>
+        <div><a href="faq.html">FAQ</a></div>
+        <div><a href="contact.html">Contact</a></div>
+        <div><a href="payment.html">Payments</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/api-config.js"></script>
+  <script src="assets/js/chatbot.js"></script>
+  <script src="assets/js/checklist.js"></script>
+  <script src="logout.js"></script>
+</body>
+</html>
+

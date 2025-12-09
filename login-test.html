@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login Test – BirthdayPlannerBot</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div style="display: flex; justify-content: center; align-items: center; height: 100vh;">
+    <div style="width: 100%; max-width: 400px; padding: 20px;">
+      <div style="background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); color: #333;">
+        <h2 style="text-align: center; margin-bottom: 20px;">Login Test</h2>
+        
+        <form id="test-login-form">
+          <div style="margin-bottom: 15px;">
+            <label for="email" style="display: block; margin-bottom: 5px; font-weight: bold;">Email:</label>
+            <input type="email" id="email" placeholder="Enter email" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;" value="admin@birthdaybot.com">
+          </div>
+          
+          <div style="margin-bottom: 15px;">
+            <label for="password" style="display: block; margin-bottom: 5px; font-weight: bold;">Password:</label>
+            <input type="password" id="password" placeholder="Enter password" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;" value="admin123">
+          </div>
+          
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Account Type:</label>
+            <div style="display: flex; gap: 10px;">
+              <label style="display: flex; align-items: center;">
+                <input type="radio" name="user-type" value="user" style="margin-right: 5px;"> User
+              </label>
+              <label style="display: flex; align-items: center;">
+                <input type="radio" name="user-type" value="admin" checked style="margin-right: 5px;"> Admin
+              </label>
+            </div>
+          </div>
+          
+          <button type="submit" style="width: 100%; padding: 12px; background: #ff4da6; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer;">Test Login</button>
+        </form>
+        
+        <div id="message" style="margin-top: 20px; padding: 10px; border-radius: 5px; display: none;"></div>
+        
+        <div style="margin-top: 20px; text-align: center;">
+          <a href="welcome.html" style="color: #ff4da6; text-decoration: none;">← Back to Welcome</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/auth.js"></script>
+  <script>
+    document.getElementById('test-login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const userType = document.querySelector('input[name="user-type"]:checked').value;
+      const messageDiv = document.getElementById('message');
+      
+      try {
+        // Get users
+        const users = JSON.parse(localStorage.getItem('birthdaybot_users') || '{}');
+        
+        // Check if user exists
+        if (!users[email]) {
+          showMessage(messageDiv, 'User not found. Please register first.', 'error');
+          return;
+        }
+        
+        const user = users[email];
+        
+        // Verify password
+        if (user.password !== password) {
+          showMessage(messageDiv, 'Incorrect password. Please try again.', 'error');
+          return;
+        }
+        
+        // Verify user type
+        if (user.userType !== userType) {
+          showMessage(messageDiv, `This account is registered as ${user.userType}, not ${userType}. Please select the correct account type.`, 'error');
+          return;
+        }
+        
+        // Login successful
+        const userData = {
+          email: user.email,
+          firstName: user.firstName,
+          lastName: user.lastName,
+          userType: user.userType,
+          phone: user.phone
+        };
+        
+        localStorage.setItem('birthdaybot_current_user', JSON.stringify(userData));
+        
+        showMessage(messageDiv, 'Login successful! Redirecting...', 'success');
+        
+        // Redirect based on user type
+        setTimeout(() => {
+          if (userType === 'admin') {
+            window.location.href = 'admin-dashboard.html';
+          } else {
+            window.location.href = 'home.html';
+          }
+        }, 1500);
+      } catch (error) {
+        showMessage(messageDiv, 'Error during login: ' + error.message, 'error');
+      }
+    });
+    
+    function showMessage(element, message, type) {
+      element.textContent = message;
+      element.className = type === 'error' ? 'error' : 'success';
+      element.style.display = 'block';
+      element.style.background = type === 'error' ? '#ffebee' : '#e8f5e9';
+      element.style.border = type === 'error' ? '1px solid #ef5350' : '1px solid #81c784';
+      element.style.color = type === 'error' ? '#c62828' : '#2e7d32';
+      
+      // Auto hide after 5 seconds
+      setTimeout(() => {
+        element.style.display = 'none';
+      }, 5000);
+    }
+  </script>
+</body>
+</html>

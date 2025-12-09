@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register Test – BirthdayPlannerBot</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div style="display: flex; justify-content: center; align-items: center; height: 100vh;">
+    <div style="width: 100%; max-width: 400px; padding: 20px;">
+      <div style="background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); color: #333;">
+        <h2 style="text-align: center; margin-bottom: 20px;">Register Test</h2>
+        
+        <form id="test-register-form">
+          <div style="margin-bottom: 15px;">
+            <label for="firstName" style="display: block; margin-bottom: 5px; font-weight: bold;">First Name:</label>
+            <input type="text" id="firstName" placeholder="First name" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;" value="John">
+          </div>
+          
+          <div style="margin-bottom: 15px;">
+            <label for="lastName" style="display: block; margin-bottom: 5px; font-weight: bold;">Last Name:</label>
+            <input type="text" id="lastName" placeholder="Last name" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;" value="Doe">
+          </div>
+          
+          <div style="margin-bottom: 15px;">
+            <label for="reg-email" style="display: block; margin-bottom: 5px; font-weight: bold;">Email:</label>
+            <input type="email" id="reg-email" placeholder="Enter email" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;" value="johndoe@example.com">
+          </div>
+          
+          <div style="margin-bottom: 15px;">
+            <label for="phone" style="display: block; margin-bottom: 5px; font-weight: bold;">Phone:</label>
+            <input type="tel" id="phone" placeholder="Enter phone number" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;" value="1234567890">
+          </div>
+          
+          <div style="margin-bottom: 15px;">
+            <label for="reg-password" style="display: block; margin-bottom: 5px; font-weight: bold;">Password:</label>
+            <input type="password" id="reg-password" placeholder="Create password" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;" value="password123">
+          </div>
+          
+          <div style="margin-bottom: 15px;">
+            <label for="confirm-password" style="display: block; margin-bottom: 5px; font-weight: bold;">Confirm Password:</label>
+            <input type="password" id="confirm-password" placeholder="Confirm password" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;" value="password123">
+          </div>
+          
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Account Type:</label>
+            <div style="display: flex; gap: 10px;">
+              <label style="display: flex; align-items: center;">
+                <input type="radio" name="reg-user-type" value="user" checked style="margin-right: 5px;"> User
+              </label>
+              <label style="display: flex; align-items: center;">
+                <input type="radio" name="reg-user-type" value="admin" style="margin-right: 5px;"> Admin
+              </label>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 20px;">
+            <label style="display: flex; align-items: center;">
+              <input type="checkbox" id="terms" checked style="margin-right: 5px;"> I agree to the Terms & Conditions
+            </label>
+          </div>
+          
+          <button type="submit" style="width: 100%; padding: 12px; background: #ff4da6; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer;">Create Account</button>
+        </form>
+        
+        <div id="reg-message" style="margin-top: 20px; padding: 10px; border-radius: 5px; display: none;"></div>
+        
+        <div style="margin-top: 20px; text-align: center;">
+          <a href="welcome.html" style="color: #ff4da6; text-decoration: none;">← Back to Welcome</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('test-register-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName = document.getElementById('lastName').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const password = document.getElementById('reg-password').value;
+      const confirmPassword = document.getElementById('confirm-password').value;
+      const userType = document.querySelector('input[name="reg-user-type"]:checked').value;
+      const terms = document.getElementById('terms').checked;
+      const messageDiv = document.getElementById('reg-message');
+      
+      try {
+        // Validation
+        if (password !== confirmPassword) {
+          showMessage(messageDiv, 'Passwords do not match! Please check your passwords.', 'error');
+          return;
+        }
+        
+        if (password.length < 6) {
+          showMessage(messageDiv, 'Password must be at least 6 characters long!', 'error');
+          return;
+        }
+        
+        if (!terms) {
+          showMessage(messageDiv, 'Please agree to the Terms & Conditions to create an account.', 'error');
+          return;
+        }
+        
+        // Get users
+        const users = JSON.parse(localStorage.getItem('birthdaybot_users') || '{}');
+        
+        // Check if email already exists
+        if (users[email]) {
+          showMessage(messageDiv, 'Email already registered! Please login instead.', 'error');
+          return;
+        }
+        
+        // Create new user
+        const newUser = {
+          firstName,
+          lastName,
+          email,
+          phone,
+          password,
+          userType,
+          createdAt: new Date().toISOString()
+        };
+        
+        users[email] = newUser;
+        localStorage.setItem('birthdaybot_users', JSON.stringify(users));
+        
+        // Auto login
+        const userData = {
+          email: newUser.email,
+          firstName: newUser.firstName,
+          lastName: newUser.lastName,
+          userType: newUser.userType,
+          phone: newUser.phone
+        };
+        
+        localStorage.setItem('birthdaybot_current_user', JSON.stringify(userData));
+        
+        showMessage(messageDiv, 'Registration successful! Logging you in automatically...', 'success');
+        
+        // Disable form to prevent double submission
+        const form = document.getElementById('test-register-form');
+        if (form) {
+          form.style.opacity = '0.6';
+          form.style.pointerEvents = 'none';
+        }
+        
+        // Immediately redirect - no need to go to login page
+        setTimeout(() => {
+          if (userType === 'admin') {
+            window.location.href = 'admin-dashboard.html';
+          } else {
+            window.location.href = 'home.html';
+          }
+        }, 1000);
+      } catch (error) {
+        showMessage(messageDiv, 'Error during registration: ' + error.message, 'error');
+      }
+    });
+    
+    function showMessage(element, message, type) {
+      element.textContent = message;
+      element.className = type === 'error' ? 'error' : 'success';
+      element.style.display = 'block';
+      element.style.background = type === 'error' ? '#ffebee' : '#e8f5e9';
+      element.style.border = type === 'error' ? '1px solid #ef5350' : '1px solid #81c784';
+      element.style.color = type === 'error' ? '#c62828' : '#2e7d32';
+      
+      // Auto hide after 5 seconds
+      setTimeout(() => {
+        element.style.display = 'none';
+      }, 5000);
+    }
+  </script>
+</body>
+</html>
